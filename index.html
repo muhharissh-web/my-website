@@ -544,6 +544,63 @@
       .menu { order: 3; }
       .actions { order: 2; justify-content: flex-end; }
     }
+
+  /* =========================
+   EFORM (TERISOLASI)
+   ========================= */
+
+.eform-page {
+    background: #fdeeb9; /* warna khas eform */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Layout 2 kolom khusus eform */
+.eform-page .eform-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* Kolom form dan kolom eform-output */
+.eform-page .eform-left {
+    width: 100%;
+}
+.eform-page .eform-right {
+    width: 100%;
+}
+
+/* Input style hanya untuk eform */
+.eform-page input,
+.eform-page select,
+.eform-page textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+    margin-bottom: 14px;
+    font-size: 15px;
+}
+
+/* Tombol */
+.eform-page button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: gray;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+    .eform-page .eform-container {
+        grid-template-columns: 1fr; /* jadi satu kolom */
+    }
+}
+
   </style>
 </head>
 <body>
@@ -565,6 +622,7 @@
         <a href="#" data-page="kkm" role="tab"><i class="fa-solid fa-clipboard-check"></i> KKM</a>
         <a href="#" data-page="monitoring" role="tab"><i class="fa-solid fa-chart-line"></i> Monitoring</a>
         <a href="#" data-page="ba" role="tab"><i class="fa-solid fa-file-lines"></i> Berita Acara</a>
+        <a href="#" data-page="Eform" role="tab"><i class="fa-solid fa-file-lines"></i> Eform dan Kip</a>
       </div>
       <button id="btnTheme" class="btn-theme" type="button" aria-pressed="false"><i class="fa-solid fa-moon"></i> <span>Dark Mode</span></button>
     </div>
@@ -1002,6 +1060,55 @@
         </div>
       </div>
     </section>
+
+  <section id="Eform" class="page" aria-labelledby="title-Eform dan Kip">
+<div class="container">
+    <div class="box">
+        
+        MSISDN:
+        <input type="text" id="msisdn">
+
+        Nama Lengkap:
+        <input type="text" id="nama">
+
+        Tempat dan Tanggal Lahir:
+        <input type="text" id="ttl">
+
+        Paket Lama:
+        <select id="paketLama">
+            <option>Halo+ flexy 80K</option>
+            <option>Halo+ flexy 120K</option>
+            <option>Halo+ Bold 100K</option>
+            <option>Halo+ Bold 120K</option>
+            <option>Halo+ Bold 150K</option>
+            <option>Halo+ Bold 180K</option>
+            <option>Halo+ Supreme 250K</option>
+            <option>Halo+ Supreme 300K</option>
+        </select>
+
+        Paket Baru:
+        <select id="paketBaru">
+             <option>Halo+ flexy 80K</option>
+            <option>Halo+ flexy 120K</option>
+            <option>Halo+ Bold 100K</option>
+            <option>Halo+ Bold 120K</option>
+            <option>Halo+ Bold 150K</option>
+            <option>Halo+ Bold 180K</option>
+            <option>Halo+ Supreme 250K</option>
+            <option>Halo+ Supreme 300K</option>
+        </select>
+
+        Alasan Perubahan Paket:
+        <input type="text" id="alasan">
+
+    </div>
+    <div class="box">
+        <h3>Eform</h3>
+        <textarea id="output" rows="15"></textarea>
+        <button onclick="copyText()">Copy Eform</button>
+    </div>
+    </section>
+</div>
   </main>
   <!-- TOAST + CLOCK + FOOTER -->
   <div 
@@ -1015,6 +1122,8 @@
   aria-live="polite">
   </div>
   <footer class="footer">Design by Rania | © <span id="yearNow"></span> Telkomsel</footer>
+
+
 
   <script>
     const { jsPDF } = window.jspdf;
